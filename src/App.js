@@ -4,15 +4,25 @@ import Home from "./pages/Home";
 // TODO: Import About
 // TODO: Import Contact
 // TODO: Import React Router
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 
 function App() {
   return (
     <div>
-      <Navbar />
+      <BrowserRouter>
+      <Navbar/>
+      <Routes>
+        <Route path="/" element={<Home/>}/>
+        <Route path="/about" element={<About/>}/>
+        <Route path="/contact" element={<Contact/>}/>
+      </Routes>
+      </BrowserRouter>
+
       
       {/* TODO: Implement Routing Here */}
-      
-      <Home />
     </div>
   );
 }
